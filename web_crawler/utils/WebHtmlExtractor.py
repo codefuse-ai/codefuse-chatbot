@@ -322,10 +322,9 @@ class WebHtmlExtractor():
         # 遍历所有链接
         for link in links:
             href = link.get('href')
-            if href:
-                # 使用urljoin函数将相对网址转换为绝对网址
-                host_url = self.split_host_url(url)
-                absolute_url = urljoin(host_url, href)
+            if href and not href.startswith('#'):
+                # 相对链接需要基于当前页面的完整路径解析
+                absolute_url = urljoin(url, href)
                 # 返回absolute_url以本页url_prefix开头
                 if absolute_url.startswith(target_url_prefix):
                     sub_url_list.append(absolute_url)
